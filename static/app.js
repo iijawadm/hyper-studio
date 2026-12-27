@@ -96,6 +96,32 @@
     btn.addEventListener("click", () => applyTheme(btn.dataset.themeVal, true));
   });
 
+  const shellEl = document.querySelector(".shell");
+  let mobileView = "prompt";
+
+  function setMobileView(view) {
+    const valid = new Set(["prompt", "mask", "stage"]);
+    mobileView = valid.has(view) ? view : "prompt";
+    if (shellEl) shellEl.dataset.mobileView = mobileView;
+    document.querySelectorAll(".mobile-tab").forEach((btn) => {
+      const active = btn.dataset.mobileView === mobileView;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    if (mobileView === "mask") {
+      setMode("edit");
+    } else if (mobileView === "prompt" && prefs.mode === "edit") {
+      setMode("create");
+    } else if (mobileView === "stage") {
+      $("createStage").classList.remove("hidden");
+      $("editStage").classList.add("hidden");
+    }
+  }
+
+  document.querySelectorAll(".mobile-tab").forEach((btn) => {
+    btn.addEventListener("click", () => setMobileView(btn.dataset.mobileView));
+  });
+
   // Mode switch
   function setMode(mode) {
     prefs.mode = mode === "edit" ? "edit" : "create";
@@ -313,6 +339,9 @@
   syncSamplingControls();
   applyEngineUI(false);
   setMode(prefs.mode);
+  if (window.innerWidth <= 819) {
+    setMobileView(prefs.mode === "edit" ? "mask" : "prompt");
+  }
   $("modeCreateBtn").onclick = () => setMode("create");
   $("modeEditBtn").onclick = () => setMode("edit");
 
@@ -522,6 +551,11 @@
       const d = await r.json();
       historyItems = d.items || [];
       $("galleryCount").textContent = String(historyItems.length);
+      const badge = $("mobileGalleryBadge");
+      if (badge) {
+        badge.textContent = String(historyItems.length);
+        badge.classList.toggle("hidden", historyItems.length === 0);
+      }
       const strip = $("galleryStrip");
       strip.innerHTML = "";
 
@@ -625,6 +659,7 @@
     const file = e.dataTransfer?.files?.[0];
     if (file && file.type.startsWith("image/")) {
       setMode("edit");
+      if (window.innerWidth <= 819) setMobileView("mask");
       loadFileToCanvas(file);
     }
   });
@@ -635,6 +670,7 @@
     );
     if (item) {
       setMode("edit");
+      if (window.innerWidth <= 819) setMobileView("mask");
       loadFileToCanvas(item.getAsFile());
     }
   });
@@ -684,16 +720,20 @@
   }
   updateCursorSize();
 
-  maskCanvas.addEventListener("pointerenter", () => {
-    if (loadedImgDataUrl) brushCursor.classList.remove("hidden");
+  maskCanvas.addEventListener("pointerenter", (ev) => {
+    if (loadedImgDataUrl && ev.pointerType !== "touch") brushCursor.classList.remove("hidden");
   });
   maskCanvas.addEventListener("pointerleave", () => {
     brushCursor.classList.add("hidden");
   });
   maskCanvas.addEventListener("pointermove", (ev) => {
-    const rect = maskCanvas.getBoundingClientRect();
-    brushCursor.style.left = `${ev.clientX - rect.left}px`;
-    brushCursor.style.top = `${ev.clientY - rect.top}px`;
+    if (ev.pointerType !== "touch") {
+      const rect = maskCanvas.getBoundingClientRect();
+      brushCursor.style.left = `${ev.clientX - rect.left}px`;
+      brushCursor.style.top = `${ev.clientY - rect.top}px`;
+    } else {
+      brushCursor.classList.add("hidden");
+    }
     if (!drawing) return;
     const pt = canvasPos(ev);
     strokeTo(pt);
@@ -758,6 +798,7 @@
   $("sendEditBtn").onclick = () => {
     if (!activeItem) return;
     setMode("edit");
+    if (window.innerWidth <= 819) setMobileView("mask");
     loadDataUrlToCanvas(activeItem.url);
   };
 
@@ -814,6 +855,9 @@
     const pct = Math.max(0, Math.min(100, Number(st.pct || 0)));
 
     $("generateBtn").disabled = running;
+    if (shellEl) {
+      shellEl.dataset.jobActive = running || st.status === "error" ? "true" : "false";
+    }
     $("cancelBtn").classList.toggle("hidden", !running);
     $("barFill").style.width = `${pct}%`;
     $("barFill").classList.toggle("active", running);
@@ -836,6 +880,7 @@
 
     if (st.status === "done" && prevStatus !== "done" && st.last_image) {
       loadOutputs(true);
+      if (window.innerWidth <= 819) setMobileView("stage");
     }
     prevStatus = st.status;
   }

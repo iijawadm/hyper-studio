@@ -29,17 +29,21 @@ Zero build step. Pure Python (FastAPI + aiohttp) backend and vanilla HTML/CSS/JS
 
 <table>
   <tr>
-    <td align="center" width="33.3%">
+    <td align="center" width="25%">
       <img src="assets/screenshot-edit-mask.png" alt="Hyper Studio — Edit and Mask Canvas" width="100%" /><br />
       <sub><b>Edit &amp; Mask Canvas</b></sub>
     </td>
-    <td align="center" width="33.3%">
+    <td align="center" width="25%">
       <img src="assets/screenshot-dark.png" alt="Hyper Studio — Dark Theme" width="100%" /><br />
       <sub><b>Dark Theme</b></sub>
     </td>
-    <td align="center" width="33.3%">
+    <td align="center" width="25%">
       <img src="assets/screenshot-light.png" alt="Hyper Studio — Light Theme" width="100%" /><br />
       <sub><b>Light Theme</b></sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="assets/screenshot-mobile.png" alt="Hyper Studio — Mobile Layout" width="52%" /><br />
+      <sub><b>Mobile &amp; Tablet UX</b></sub>
     </td>
   </tr>
 </table>
@@ -56,6 +60,7 @@ Zero build step. Pure Python (FastAPI + aiohttp) backend and vanilla HTML/CSS/JS
 - **Built-in Canvas Mask Editor** — Spacious stage-sized HTML5 Canvas with drag & drop, `Ctrl+V` paste, brush/eraser, size preview ring, 25-step Undo (`Ctrl+Z`), Strict Mask Lock, and Gaussian feathering.
 - **Persistent gallery** — Horizontal filmstrip with lightbox preview, generation metadata, one-click send to Edit & Mask, download, and delete.
 - **Live backend configuration** — Point Hyper Studio at any local or remote ComfyUI instance (including SSH tunnels) from the in-app **Settings** modal or `COMFY_URL`.
+- **Mobile & tablet ready** — Dedicated 3-tab touch layout (`Prompt` / `Mask` / `Stage`) below `820px` with sticky bottom CTA, touch-friendly targets, `16px` inputs (no mobile zoom), auto-switch to finished image on completion, and responsive tablet landscape split view.
 - **Fluid Glass, Dark & Light studio themes** — Optical liquid-glass default with translucent panes and specular rims, plus neutral darkroom and daylight paper toggles (with `prefers-reduced-transparency` and `prefers-reduced-motion` support).
 
 ---
