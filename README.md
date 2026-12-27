@@ -14,7 +14,7 @@ Zero build step. Pure Python (FastAPI + aiohttp) backend and vanilla HTML/CSS/JS
 - **Built-in Canvas Mask Editor** — Spacious stage-sized HTML5 Canvas with drag & drop, `Ctrl+V` paste, brush/eraser, size preview ring, 25-step Undo (`Ctrl+Z`), Strict Mask Lock, and Gaussian feathering.
 - **Persistent gallery** — Horizontal filmstrip with lightbox preview, generation metadata, one-click send to Edit & Mask, download, and delete.
 - **Live backend configuration** — Point Hyper Studio at any local or remote ComfyUI instance (including SSH tunnels) from the in-app **Settings** modal or `COMFY_URL`.
-- **Dark & Light studio themes** — Neutral darkroom default with a crisp daylight paper toggle.
+- **Fluid Glass, Dark & Light studio themes** — Optical liquid-glass default with translucent panes and specular rims, plus neutral darkroom and daylight paper toggles (with `prefers-reduced-transparency` and `prefers-reduced-motion` support).
 
 ## Quick Start
 

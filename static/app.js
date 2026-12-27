@@ -15,7 +15,8 @@
   const $ = (id) => document.getElementById(id);
 
   const defaultPrefs = {
-    theme: "dark",
+    theme: "fluid-glass",
+    themeExplicit: false,
     mode: "create",
     prompt: "",
     negativePrompt: "",
@@ -44,6 +45,9 @@
     const raw = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
     if (raw && typeof raw === "object") {
       prefs = { ...defaultPrefs, ...raw };
+      if (!raw.themeExplicit) {
+        prefs.theme = "fluid-glass";
+      }
     }
   } catch {
     // ignore corrupt preferences
@@ -73,16 +77,24 @@
   let activeItem = null;
   let prevStatus = "idle";
 
-  // Theme
-  function applyTheme(theme) {
-    prefs.theme = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", prefs.theme);
-    $("themeIconSun").classList.toggle("hidden", prefs.theme === "light");
-    $("themeIconMoon").classList.toggle("hidden", prefs.theme === "dark");
+  // Theme (Fluid Glass / Dark / Light)
+  const VALID_THEMES = new Set(["fluid-glass", "dark", "light"]);
+  function applyTheme(theme, explicit = false) {
+    const next = VALID_THEMES.has(theme) ? theme : "fluid-glass";
+    prefs.theme = next;
+    if (explicit) prefs.themeExplicit = true;
+    document.documentElement.setAttribute("data-theme", next);
+    document.querySelectorAll(".theme-opt").forEach((btn) => {
+      const active = btn.dataset.themeVal === next;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
     savePrefs();
   }
-  applyTheme(prefs.theme);
-  $("themeBtn").onclick = () => applyTheme(prefs.theme === "dark" ? "light" : "dark");
+  applyTheme(prefs.theme, false);
+  document.querySelectorAll(".theme-opt").forEach((btn) => {
+    btn.addEventListener("click", () => applyTheme(btn.dataset.themeVal, true));
+  });
 
   // Mode switch
   function setMode(mode) {
