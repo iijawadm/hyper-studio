@@ -7,7 +7,7 @@ name = "hyper-studio"
 version = "1.0.0"
 description = "Clean, lightweight web studio frontend for ComfyUI with live progress, mask inpainting, and multi-engine support."
 readme = "README.md"
-license = "MIT"
+license = "GPL-3.0-or-later"
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115",
