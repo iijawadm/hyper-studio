@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hyper Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="4.5" stroke="currentColor" stroke-width="1.9" />
+            <path d="M8.5 8V16M15.5 8V16M8.5 12H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="19" cy="5" r="2.2" fill="var(--accent)" />
+          </svg>
+        </span>
+        <span class="wordmark">Hyper Studio</span>
+      </div>
+
+      <nav class="mode-switch" role="tablist" aria-label="Workspace mode">
+        <button class="mode-btn active" id="modeCreateBtn" type="button" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+          </svg>
+          Create
+        </button>
+        <button class="mode-btn" id="modeEditBtn" type="button" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" />
+            <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z" />
+          </svg>
+          Edit &amp; Mask
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="status-pill" id="connPill" type="button" title="Configure ComfyUI server">
+          <span class="status-dot" id="connDot" aria-hidden="true"></span>
+          <span class="mono" id="connText">Checking ComfyUI...</span>
+        </button>
+
+        <button class="icon-btn" id="openOutputsBtn" type="button" title="Open outputs folder" aria-label="Open outputs folder">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="settingsBtn" type="button" title="ComfyUI Settings" aria-label="ComfyUI Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle dark or light theme">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 6.36-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench -->
+    <main class="workbench">
+      <!-- Left: Stage + Progress + Filmstrip -->
+      <section class="workspace">
+        <!-- Create View Stage -->
+        <div class="stage" id="createStage">
+          <div class="stage-empty" id="emptyStage">
+            <div class="empty-frame" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+              </svg>
+            </div>
+            <h2>No image selected</h2>
+            <p>Enter a prompt in the inspector and press Generate. Results stay saved locally across refreshes.</p>
+          </div>
+          <img id="stageImg" class="stage-img hidden" alt="Generated image preview" title="Click to inspect full size" />
+
+          <div class="stage-bar hidden" id="stageBar">
+            <span class="stage-meta mono" id="imgInfo"></span>
+            <div class="stage-bar-actions">
+              <button class="btn btn-sm" id="sendEditBtn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" />
+                  <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z" />
+                </svg>
+                Edit &amp; Mask
+              </button>
+              <a class="btn btn-sm" id="downloadBtn" download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit & Mask Canvas Stage -->
+        <div class="stage edit-stage hidden" id="editStage">
+          <input type="file" id="fileInput" accept="image/*" class="hidden" />
+          <div class="drop-empty" id="dropHint">
+            <div class="empty-frame" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" x2="12" y1="3" y2="15" />
+              </svg>
+            </div>
+            <h2>Drop an image to edit</h2>
+            <p>Click to browse, drag a file here, or paste from clipboard with Ctrl+V. Paint a mask to edit a region, or leave blank for full image-to-image.</p>
+          </div>
+
+          <div class="canvas-wrap hidden" id="canvasStack">
+            <canvas id="bgCanvas"></canvas>
+            <canvas id="maskCanvas"></canvas>
+            <div class="brush-cursor hidden" id="brushCursor" aria-hidden="true"></div>
+          </div>
+
+          <div class="canvas-toolbar hidden" id="canvasToolbar">
+            <button class="tool-btn active" id="brushBtn" type="button" title="Brush (B)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08" />
+                <path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z" />
+              </svg>
+              Brush
+            </button>
+            <button class="tool-btn" id="eraserBtn" type="button" title="Eraser (E)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21" />
+                <path d="M22 21H7" />
+                <path d="m5 11 9 9" />
+              </svg>
+              Eraser
+            </button>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <label class="toolbar-size" title="Brush size ([ / ])">
+              <span>Size</span>
+              <input type="range" id="brushSize" min="8" max="160" value="44" />
+              <span class="mono" id="brushSizeVal">44px</span>
+            </label>
+            <span class="toolbar-sep" aria-hidden="true"></span>
+            <button class="tool-btn" id="undoBtn" type="button" title="Undo stroke (Ctrl+Z)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7v6h6" />
+                <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+              </svg>
+              Undo
+            </button>
+            <button class="tool-btn" id="clearMaskBtn" type="button" title="Clear painted mask">Clear Mask</button>
+            <button class="tool-btn" id="clearImgBtn" type="button" title="Load a different image">Replace</button>
+          </div>
+        </div>
+
+        <!-- Docked Live Progress Bar -->
+        <div class="progress-dock">
+          <div class="progress-info">
+            <span class="progress-stage" id="progStage">Ready</span>
+            <div class="progress-right">
+              <span class="progress-meta mono" id="progMeta">0%</span>
+              <button class="btn btn-danger btn-xs hidden" id="cancelBtn" type="button">Cancel</button>
+            </div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="barFill"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Filmstrip -->
+        <div class="filmstrip-wrap">
+          <div class="filmstrip-head">
+            <span>Outputs</span>
+            <span class="mono" id="galleryCount">0</span>
+          </div>
+          <div class="filmstrip" id="galleryStrip">
+            <span class="filmstrip-empty">Saved renders appear here.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Inspector Panel -->
+      <aside class="inspector">
+        <div class="inspector-scroll">
+          <!-- Prompt -->
+          <div class="panel-section">
+            <div class="field-head">
+              <label for="promptInput" id="promptLabel">Prompt</label>
+              <span class="hint mono">Ctrl+Enter</span>
+            </div>
+            <textarea
+              id="promptInput"
+              rows="4"
+              placeholder="Describe the image you want to create..."
+            ></textarea>
+
+            <details class="sub-details">
+              <summary>Negative prompt</summary>
+              <textarea
+                id="negPromptInput"
+                rows="2"
+                placeholder="Elements to avoid (optional)..."
+              ></textarea>
+            </details>
+          </div>
+
+          <!-- Engine & Models -->
+          <div class="panel-section">
+            <div class="field-head">
+              <label for="engineSelect">Engine</label>
+              <button class="link-btn" id="refreshModelsBtn" type="button" title="Refresh models from ComfyUI">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+                Refresh
+              </button>
+            </div>
+            <select id="engineSelect">
+              <option value="standard">Standard Checkpoint (SDXL / SD 1.5)</option>
+              <option value="qwen21_turbo">Qwen 2.1 Turbo (UNET + ManualSigmas)</option>
+            </select>
+
+            <div id="standardModelFields" class="stack-sm">
+              <div class="field-col">
+                <label class="micro-label" for="ckptSelect">Checkpoint</label>
+                <select id="ckptSelect">
+                  <option value="">Connect ComfyUI to load checkpoints</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="qwenModelFields" class="stack-sm hidden">
+              <div class="field-col">
+                <label class="micro-label" for="unetSelect">UNET model</label>
+                <select id="unetSelect"></select>
+              </div>
+              <div class="field-col">
+                <label class="micro-label" for="clipSelect">Text encoder (CLIP)</label>
+                <select id="clipSelect"></select>
+              </div>
+              <div class="field-col">
+                <label class="micro-label" for="vaeSelect">VAE</label>
+                <select id="vaeSelect"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aspect Ratio (Create mode) -->
+          <div class="panel-section" id="ratioSection">
+            <div class="field-head">
+              <span>Aspect ratio</span>
+              <span class="hint mono" id="ratioDimLabel">1024x1024</span>
+            </div>
+            <div class="ratio-grid" id="ratioGrid"></div>
+          </div>
+
+          <!-- Mask Controls (Edit mode) -->
+          <div class="panel-section hidden" id="maskOptionsSection">
+            <div class="field-head">
+              <span>Mask options</span>
+            </div>
+            <label class="check-row">
+              <input type="checkbox" id="strictLock" checked />
+              <span>Strict mask lock (preserve unmasked pixels)</span>
+            </label>
+            <div class="slider-row">
+              <span class="s-label">Feather</span>
+              <input type="range" id="featherSlider" min="0" max="48" step="2" value="14" />
+              <span class="s-val mono" id="featherVal">14px</span>
+            </div>
+            <div class="slider-row" id="editResRow">
+              <span class="s-label">Edit res</span>
+              <input type="range" id="editResSlider" min="512" max="1536" step="128" value="1024" />
+              <span class="s-val mono" id="editResVal">1024</span>
+            </div>
+          </div>
+
+          <!-- Sampling -->
+          <div class="panel-section">
+            <div class="field-head">
+              <span>Sampling</span>
+              <span class="hint mono" id="samplingHint">20 steps · CFG 7.0</span>
+            </div>
+            <div class="stack-sm">
+              <div class="slider-row">
+                <span class="s-label">Steps</span>
+                <input type="range" id="stepsSlider" min="1" max="60" step="1" value="20" />
+                <span class="s-val mono" id="stepsVal">20</span>
+              </div>
+              <div class="slider-row">
+                <span class="s-label">CFG</span>
+                <input type="range" id="cfgSlider" min="0" max="16" step="0.5" value="7" />
+                <span class="s-val mono" id="cfgVal">7.0</span>
+              </div>
+              <div class="slider-row">
+                <span class="s-label">Denoise</span>
+                <input type="range" id="denoiseSlider" min="0.05" max="1" step="0.01" value="1" />
+                <span class="s-val mono" id="denoiseVal">1.00</span>
+              </div>
+            </div>
+
+            <div class="two-col" id="samplerRow">
+              <div class="field-col">
+                <label class="micro-label" for="samplerSelect">Sampler</label>
+                <select id="samplerSelect"></select>
+              </div>
+              <div class="field-col">
+                <label class="micro-label" for="schedulerSelect">Scheduler</label>
+                <select id="schedulerSelect"></select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seed -->
+          <div class="panel-section">
+            <div class="field-head">
+              <span>Seed</span>
+              <button class="link-btn" id="copySeedBtn" type="button" title="Reuse seed from active image">Use last</button>
+            </div>
+            <div class="seed-row">
+              <label class="check-row">
+                <input type="checkbox" id="randomSeed" checked />
+                <span>Random</span>
+              </label>
+              <input type="number" id="seedInput" value="-1" min="-1" class="mono" aria-label="Seed number" />
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-footer">
+          <div class="err-banner" id="errBanner" role="alert"></div>
+          <button class="btn btn-primary" id="generateBtn" type="button">
+            Generate Image
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ComfyUI Connection Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="settingsTitle">ComfyUI Connection</h3>
+        <button class="icon-btn" id="closeSettingsBtn" type="button" aria-label="Close settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field-col">
+          <label class="micro-label" for="comfyUrlInput">Server URL</label>
+          <input
+            type="url"
+            id="comfyUrlInput"
+            class="mono"
+            placeholder="http://127.0.0.1:8188"
+            autocomplete="off"
+          />
+          <p class="modal-note">Point to any local, LAN, or SSH-forwarded ComfyUI instance. Stored locally in config.json.</p>
+        </div>
+        <div class="conn-diag" id="connDiag">
+          <div class="diag-row"><span>Status</span><span class="mono" id="diagStatus">Not checked</span></div>
+          <div class="diag-row"><span>Device</span><span class="mono" id="diagDevice">--</span></div>
+          <div class="diag-row"><span>Models</span><span class="mono" id="diagModels">--</span></div>
+        </div>
+        <div class="err-banner" id="modalErr" role="alert"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" id="testConnBtn" type="button">Test &amp; Save</button>
+        <button class="btn btn-primary" id="saveCloseBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-size Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size image preview">
+    <button class="icon-btn lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Close preview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img id="lightboxImg" alt="Full-size output" />
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

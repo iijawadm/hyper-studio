@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hyper-studio"
+version = "1.0.0"
+description = "Clean, lightweight web studio frontend for ComfyUI with live progress, mask inpainting, and multi-engine support."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "aiohttp>=3.10",
+    "pillow>=10.0",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+hyper-studio = "hyper_studio.server:main"
+
+[tool.setuptools.packages.find]
+include = ["hyper_studio*"]
+
+[tool.setuptools.data-files]
+"share/hyper-studio/static" = [
+    "static/index.html",
+    "static/styles.css",
+    "static/app.js",
+]

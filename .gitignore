@@ -1,0 +1,31 @@
+# Runtime & generated media
+outputs/
+config.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments & secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

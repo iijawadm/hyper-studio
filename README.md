@@ -1,0 +1,91 @@
+# Hyper Studio
+
+A clean, lightweight web studio frontend for [ComfyUI](https://github.com/comfyanonymous/ComfyUI) — designed for people who want a focused darkroom interface for text-to-image, image-to-image, and mask inpainting without wrestling with node graphs.
+
+Zero build step. Pure Python (FastAPI + aiohttp) backend and vanilla HTML/CSS/JS frontend.
+
+## Features
+
+- **Real-time WebSocket progress** — Live percentage bar, `Step X/Y`, stage labels, elapsed time, and ETA straight from ComfyUI's WebSocket stream.
+- **Survives browser refreshes** — Server-side job tracking and `localStorage` preferences mean F5 reloads and theme switches never interrupt a run or clear your prompt.
+- **Dual ComfyUI engines** — Dynamic model discovery via `/api/object_info`:
+  - **Standard Checkpoint** (`CheckpointLoaderSimple` + `KSampler`): works out of the box with SDXL, SD 1.5, and standard ComfyUI checkpoints for Text-to-Image, Image-to-Image, and Latent Mask Inpainting.
+  - **Qwen 2.1 Turbo** (`UNETLoader` + `TextEncodeQwenImage21` + `ManualSigmas`): supports resampled Turbo schedules, negative prompts, and magenta-guided mask editing with optional Strict Mask Lock feathering.
+- **Built-in Canvas Mask Editor** — Spacious stage-sized HTML5 Canvas with drag & drop, `Ctrl+V` paste, brush/eraser, size preview ring, 25-step Undo (`Ctrl+Z`), Strict Mask Lock, and Gaussian feathering.
+- **Persistent gallery** — Horizontal filmstrip with lightbox preview, generation metadata, one-click send to Edit & Mask, download, and delete.
+- **Live backend configuration** — Point Hyper Studio at any local or remote ComfyUI instance (including SSH tunnels) from the in-app **Settings** modal or `COMFY_URL`.
+- **Dark & Light studio themes** — Neutral darkroom default with a crisp daylight paper toggle.
+
+## Quick Start
+
+### With `pip`
+
+```bash
+git clone https://github.com/iijawadm/hyper-studio.git
+cd hyper-studio
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m hyper_studio
+```
+
+### With `uv`
+
+```bash
+git clone https://github.com/iijawadm/hyper-studio.git
+cd hyper-studio
+uv run --with-requirements requirements.txt python -m hyper_studio
+```
+
+Open **http://127.0.0.1:7860** in your browser.
+
+## Connecting to ComfyUI
+
+By default, Hyper Studio connects to `http://127.0.0.1:8188`. You can change the backend URL in three ways:
+
+1. **In the UI**: Click the connection status pill or **Settings** icon in the top bar, enter your ComfyUI URL, test it, and save.
+2. **CLI flag**:
+   ```bash
+   python -m hyper_studio --comfy-url http://192.168.1.50:8188 --host 127.0.0.1 --port 7860
+   ```
+3. **Environment variables**:
+   - `COMFY_URL` — ComfyUI server URL (default `http://127.0.0.1:8188`)
+   - `STUDIO_HOST` — Bind address (default `127.0.0.1`)
+   - `STUDIO_PORT` — Web UI port (default `7860`)
+   - `HYPER_OUTPUT_DIR` — Where saved images and `history.json` are stored (default `./outputs`)
+   - `HYPER_QWEN_UNET` / `HYPER_QWEN_CLIP` / `HYPER_QWEN_VAE` — Default filenames for the Qwen 2.1 Turbo engine
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+Enter` / `Cmd+Enter` | Generate image or apply edit |
+| `Ctrl+V` | Paste an image directly into Edit & Mask |
+| `B` | Switch to Brush tool |
+| `E` | Switch to Eraser tool |
+| `[` / `]` | Decrease / increase brush size |
+| `Ctrl+Z` / `Cmd+Z` | Undo last mask stroke |
+| `Esc` | Close modal or image lightbox |
+
+## Architecture
+
+```text
+hyper-studio/
+├── hyper_studio/
+│   ├── __init__.py       # Package version
+│   ├── __main__.py       # python -m hyper_studio entrypoint
+│   ├── workflows.py      # ComfyUI graph builders (Standard & Qwen 2.1 Turbo)
+│   ├── comfy_client.py   # Async ComfyUI REST/WebSocket helpers & model discovery
+│   └── server.py         # FastAPI server, job runner, gallery & WebSocket hub
+├── static/
+│   ├── index.html        # Studio layout shell
+│   ├── styles.css        # Dark/Light design tokens & responsive layout
+│   └── app.js            # Canvas mask editor, live WS progress & state persistence
+├── pyproject.toml
+├── requirements.txt
+└── LICENSE
+```
+
+## License
+
+[MIT](LICENSE)
